@@ -18,10 +18,16 @@ class Employee(models.Model):
     def __str__(self):
         return self.name
     
+    def payable_salary(self):
+        total_leaves = self.leaves.count()  
+        per_day_salary = self.basesalary / 25
+        deduction = total_leaves * per_day_salary
+        return self.basesalary - deduction
+    
 
     
 class LeaveApplication(models.Model):
-    emp_ID = models.ForeignKey(Employee,on_delete=models.CASCADE)
+    emp_ID = models.ForeignKey(Employee,on_delete=models.CASCADE,related_name='leaves')
     month = models.CharField(max_length=5)
     year = models.CharField(max_length=5)
     leaves = models.IntegerField()
